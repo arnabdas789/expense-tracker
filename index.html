@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense Tracker - Arnab Das</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+.box{max-width:420px;margin:auto}h1{text-align:center}
+input,button{padding:13px;border:none;border-radius:12px;font-size:16px;margin:5px 0;width:100%;box-sizing:border-box}
+button{background:#00c853;color:#fff;font-weight:bold}
+.total{font-size:38px;text-align:center;margin:18px;color:#00e676;font-weight:bold}
+ul{padding:0;list-style:none}li{background:#222;margin:8px 0;padding:13px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.del{background:#e53935;width:auto;padding:5px 12px;margin:0}
+</style></head><body><div class="box">
+<h1>💸 Expense Tracker</h1><div class="total" id="total">₹0</div>
+<input id="name" placeholder="Kharcha kis pe? Chai, bus...">
+<input id="amt" type="number" placeholder="Kitna ₹">
+<button onclick="add()">Add Kharcha</button><ul id="list"></ul>
+<p style="text-align:center;opacity:.6">By Arnab Das, data phone me save rehta hai</p></div>
+<script>
+let data=JSON.parse(localStorage.exp||'[]');
+function save(){localStorage.exp=JSON.stringify(data);show()}
+function add(){if(!name.value||!amt.value)return;data.unshift({n:name.value,a:+amt.value});name.value='';amt.value='';save()}
+function del(i){data.splice(i,1);save()}
+function show(){
+ total.textContent='₹'+data.reduce((s,x)=>s+x.a,0);
+ list.innerHTML=data.map((x,i)=>'<li><span>'+x.n+'</span><b>₹'+x.a+'</b><button class="del" onclick="del('+i+')">✕</button></li>').join('');
+}
+show();
+</script></body></html>
